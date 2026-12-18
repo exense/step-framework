@@ -106,7 +106,6 @@ public class InMemoryCollection<T> extends AbstractCollection<T> implements Coll
         return entities.size();
     }
 
-    @SuppressWarnings("unchecked")
     @Override
     public Stream<T> find(Filter filter, SearchOrder order, Integer skip, Integer limit, int maxTime) {
         Stream<T> stream = filteredStream(filter);
@@ -121,14 +120,11 @@ public class InMemoryCollection<T> extends AbstractCollection<T> implements Coll
             stream = stream.limit(limit);
         }
         return stream.map(e -> {
-            if (entityClass == Document.class && !(e instanceof Document)) {
-                return (T) mapper.convertValue(e, Document.class);
-            } else if (e instanceof Document && entityClass != Document.class) {
-                return mapper.convertValue(e, entityClass);
-            } else if (entityClass != null && entityClass != Document.class && !entityClass.isInstance(e)) {
-                return mapper.convertValue(e, entityClass);
-            } else {
+            // A collection created without an entity class returns the stored objects as they are
+            if (entityClass == null || entityClass.isInstance(e)) {
                 return (byPassCloning) ? e : clone(e);
+            } else {
+                return mapper.convertValue(e, entityClass);
             }
         });
     }

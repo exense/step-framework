@@ -4,6 +4,7 @@ import org.junit.Test;
 import step.core.accessors.AbstractOrganizableObject;
 import step.core.collections.AbstractCollectionTest;
 import step.core.collections.Collection;
+import step.core.collections.Document;
 import step.core.collections.Filters;
 
 import java.util.List;
@@ -33,6 +34,19 @@ public class InMemoryCollectionTest extends AbstractCollectionTest {
         assertEquals(stored.getId(), record.getId());
         assertEquals("stored", record.getAttribute(AbstractOrganizableObject.NAME));
         assertNull(record.getDetails());
+    }
+
+    @Test
+    public void aCollectionWithoutEntityClassReturnsTheStoredDocuments() {
+        InMemoryCollection<Document> collection = new InMemoryCollection<>(false, "documents");
+        Document document = new Document();
+        document.put("name", "stored");
+        collection.save(document);
+
+        List<Document> documents = collection.find(Filters.empty(), null, null, null, 0).toList();
+
+        assertEquals(1, documents.size());
+        assertEquals("stored", documents.get(0).get("name"));
     }
 
     /**
