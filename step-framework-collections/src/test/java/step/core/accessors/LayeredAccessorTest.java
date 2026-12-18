@@ -64,6 +64,15 @@ public class LayeredAccessorTest {
     }
 
     @Test
+    public void theCollectionDriverIsTheOneOfTheFirstLayerHavingOne() {
+        LayeredAccessor<AbstractOrganizableObject> accessor = new LayeredAccessor<>();
+        accessor.pushAccessor(accessor2);
+        accessor.pushAccessor(accessor1);
+
+        assertEquals(accessor1.getCollectionDriver(), accessor.getCollectionDriver());
+    }
+
+    @Test
     public void test2() {
         LayeredAccessor<AbstractOrganizableObject> accessor = new LayeredAccessor<>();
         accessor.addAccessor(accessor1);

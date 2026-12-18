@@ -54,7 +54,7 @@ public class LayeredAccessor<T extends AbstractIdentifiableObject> implements Ac
 
     @Override
     public Collection<T> getCollectionDriver() {
-        return layeredLookup(a -> getCollectionDriver());
+        return layeredLookup(Accessor::getCollectionDriver);
     }
 
     @Override
