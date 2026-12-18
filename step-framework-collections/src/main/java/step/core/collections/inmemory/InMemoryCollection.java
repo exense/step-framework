@@ -125,6 +125,8 @@ public class InMemoryCollection<T> extends AbstractCollection<T> implements Coll
                 return (T) mapper.convertValue(e, Document.class);
             } else if (e instanceof Document && entityClass != Document.class) {
                 return mapper.convertValue(e, entityClass);
+            } else if (entityClass != null && entityClass != Document.class && !entityClass.isInstance(e)) {
+                return mapper.convertValue(e, entityClass);
             } else {
                 return (byPassCloning) ? e : clone(e);
             }
